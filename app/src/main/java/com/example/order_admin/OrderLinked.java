@@ -82,6 +82,19 @@ public class OrderLinked {
         return count;
     }
 
+    public OrderNode onPositionObject(int position){
+        OrderNode temp = head;
+        int count = 0;
+        while (temp != null){
+            if (count == position){
+                return temp;
+            }
+            count++;
+            temp = temp.next;
+        }
+        return temp;
+    }
+
 
 
 

@@ -30,7 +30,7 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-
+        // initialize list and adding item to list
         OrderLinked orderList = new OrderLinked();
 
         orderList.add("A-5", "Margherita Pizza", "Extra mozzarella, thin crust");
@@ -47,6 +47,7 @@ public class MainActivity extends AppCompatActivity {
         orderList.add("A-1", "Club Sandwich");
 
 
+        // connect activityMain with adapter class
         binding.recyclerViewMain.setLayoutManager(new LinearLayoutManager(this));
         MainRecyclerAdapter MainRecyclerAdapter = new MainRecyclerAdapter(orderList);
         binding.recyclerViewMain.setAdapter(MainRecyclerAdapter);
