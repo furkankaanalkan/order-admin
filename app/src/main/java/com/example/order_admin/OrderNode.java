@@ -1,15 +1,15 @@
 package com.example.order_admin;
 
 public class OrderNode {
-    String TableCode;
+    String tableCode;
     String food;
     String extra;
     OrderNode next;
     OrderNode prev;
 
-    public OrderNode (String TableCode , String food , String extra){
+    public OrderNode (String tableCode , String food , String extra){
 
-        this.TableCode = TableCode;
+        this.tableCode = tableCode;
         this.food = food;
         this.extra = extra;
         this.next = null;
@@ -17,9 +17,9 @@ public class OrderNode {
 
     }
 
-    public OrderNode (String TableCode, String food){
+    public OrderNode (String tableCode, String food){
 
-        this.TableCode = TableCode;
+        this.tableCode = tableCode;
         this.food = food;
         this.next = null;
         this.prev = null;

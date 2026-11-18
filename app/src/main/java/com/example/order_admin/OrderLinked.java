@@ -49,7 +49,7 @@ public class OrderLinked {
             return;
         }
         while(temp.next != null){
-            if (temp.TableCode == item){
+            if (temp.tableCode == item){
                 temp.next.prev = temp.prev;
                 temp.prev.next = temp.next;
                 return;
@@ -64,7 +64,7 @@ public class OrderLinked {
         int count = 0;
         while (temp != null){
             if (count == position){
-                return temp.TableCode;
+                return temp.tableCode;
             }
             count++;
             temp = temp.next;
