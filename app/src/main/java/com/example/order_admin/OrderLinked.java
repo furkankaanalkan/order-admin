@@ -11,8 +11,8 @@ public class OrderLinked {
     }
 
     // adding item to linked list
-    public void add(String name , String food , String extra){
-        OrderNode newOrder = new OrderNode(name,food,extra);
+    public void add(String TableCode , String food , String extra){
+        OrderNode newOrder = new OrderNode(TableCode,food,extra);
 
         if (head == null){
             head = newOrder;
@@ -26,8 +26,8 @@ public class OrderLinked {
         }
     }
     // adding item to linked list if extra do not used
-    public void add(String name , String food){
-        OrderNode newOrder = new OrderNode(name,food);
+    public void add(String TableCode , String food){
+        OrderNode newOrder = new OrderNode(TableCode,food);
 
         if (head == null){
             head = newOrder;
@@ -49,7 +49,7 @@ public class OrderLinked {
             return;
         }
         while(temp.next != null){
-            if (temp.name == item){
+            if (temp.TableCode == item){
                 temp.next.prev = temp.prev;
                 temp.prev.next = temp.next;
                 return;
@@ -58,6 +58,31 @@ public class OrderLinked {
             temp = temp .next;
         }
     }
+
+    public String findPosition(int position){
+        OrderNode temp = head;
+        int count = 0;
+        while (temp != null){
+            if (count == position){
+                return temp.TableCode;
+            }
+            count++;
+            temp = temp.next;
+        }
+        return "\0";
+    }
+
+    public int findSize(){
+        OrderNode temp = head;
+        int count = 0;
+        while (temp != null){
+            count++;
+            temp = temp.next;
+        }
+        return count;
+    }
+
+
 
 
 

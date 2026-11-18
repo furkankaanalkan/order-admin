@@ -12,10 +12,10 @@ import com.example.order_admin.databinding.RecyclerRowBinding;
 
 public class MainRecyclerAdapter extends RecyclerView.Adapter<MainRecyclerAdapter.MainRecyclerHolder> {
 
+    OrderLinked orderList;
 
-
-    public MainRecyclerAdapter () {
-
+    public MainRecyclerAdapter (OrderLinked orderList) {
+        this.orderList = orderList;
     }
 
 
@@ -28,19 +28,21 @@ public class MainRecyclerAdapter extends RecyclerView.Adapter<MainRecyclerAdapte
     @Override
     public void onBindViewHolder(MainRecyclerAdapter.MainRecyclerHolder holder, int position) {
 
-        //String name = typeStringName.get(position);
-        //holder.binding.layoutRow.setText(name);
+        String name = orderList.findPosition(position);
+        holder.binding.layoutRow.setText(name);
 
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                Intent intent = new Intent(holder.itemView.getContext() ,OrderDetailsActivity.class);
+                holder.itemView.getContext().startActivity(intent);
             }
         });
     }
 
     @Override
     public int getItemCount() {
-       return 0;
+       return orderList.findSize();
     }
 
 
