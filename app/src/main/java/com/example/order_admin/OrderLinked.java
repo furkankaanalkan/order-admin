@@ -40,6 +40,23 @@ public class OrderLinked {
         }
     }
 
+    public void remove(String item){
+        OrderNode temp  = head;
+
+        if (temp == null){
+            return;
+        }
+        while(temp.next != null){
+            if (temp.name == item){
+                temp.next.prev = temp.prev;
+                temp.prev.next = temp.next;
+                return;
+            }
+
+            temp = temp .next;
+        }
+    }
+
 
 
 }
