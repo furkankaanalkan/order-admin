@@ -25,6 +25,7 @@ public class OrderLinked {
             tail = newOrder;
         }
     }
+    // adding item to linked list if extra do not used
     public void add(String name , String food){
         OrderNode newOrder = new OrderNode(name,food);
 
@@ -40,6 +41,7 @@ public class OrderLinked {
         }
     }
 
+    // removing item in linked list
     public void remove(String item){
         OrderNode temp  = head;
 
