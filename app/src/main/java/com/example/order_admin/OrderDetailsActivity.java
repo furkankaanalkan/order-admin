@@ -33,9 +33,13 @@ public class OrderDetailsActivity extends AppCompatActivity {
 
         OrderNode order = Singleton.getInstance().getSelectedOrderList();
 
-        binding.textView.setText(order.tableCode);
-        binding.textView2.setText(order.food);
-        binding.textView3.setText(order.extra);
+        /*
+        binding.textView.setText(String.valueOf(order.order.orderId));
+        binding.textView2.setText(String.valueOf(order.order.customerName));
+        binding.textView3.setText(String.valueOf(order.order.tableNumber));
+        binding.textView3.setText(String.valueOf(order.order.itemCount));
+        binding.textView3.setText(String.valueOf(order.order.orderTime));
+        */
 
 
 

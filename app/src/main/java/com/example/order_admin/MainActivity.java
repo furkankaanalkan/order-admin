@@ -31,25 +31,31 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // initialize list and adding item to list
-        OrderLinked orderList = new OrderLinked();
+        OrderList list = new OrderList();
+        long now = System.currentTimeMillis();
 
-        orderList.add("A-5", "Margherita Pizza", "Extra mozzarella, thin crust");
-        orderList.add("A-5", "Iced Cola");
-        orderList.add("B-2", "Cheeseburger", "No onions, no pickles");
-        orderList.add("B-2", "French Fries", "Ketchup and mayo on the side");
-        orderList.add("C-1", "Grilled Chicken Caesar Salad", "Extra parmesan");
-        orderList.add("C-1", "Mushroom Risotto");
-        orderList.add("C-1", "Sparkling Water");
-        orderList.add("Patio-4", "Iced Americano", "Oat milk");
-        orderList.add("Patio-4", "New York Cheesecake");
-        orderList.add("VIP-1", "Ribeye Steak", "Medium rare, peppercorn sauce");
-        orderList.add("VIP-1", "Garlic Bread", "Extra crispy");
-        orderList.add("A-1", "Club Sandwich");
+        System.out.println("=== 1) Add 5 orders ===");
+        list.addOrder(new Order(101, "Ali", 1, 2, now));
+        list.addOrder(new Order(102, "Ayse", 2, 4, now + 1000));
+        list.addOrder(new Order(103, "Mehmet", 3, 1, now + 2000));
+        list.addOrder(new Order(104, "Zeynep", 4, 3, now + 3000));
+        list.addOrder(new Order(105, "Can", 5, 5, now + 4000));
+        list.printList();
 
+        System.out.println("\n=== 2) Remove order 103 ===");
+        list.removeOrder(103);
+        list.printList();
+
+        System.out.println("\n=== 3) Search order 104 ===");
+        list.findOrder(101);
+
+
+        System.out.println("\n=== 4) Final list ===");
+        list.printList();
 
         // connect activityMain with adapter class
         binding.recyclerViewMain.setLayoutManager(new LinearLayoutManager(this));
-        MainRecyclerAdapter MainRecyclerAdapter = new MainRecyclerAdapter(orderList);
+        MainRecyclerAdapter MainRecyclerAdapter = new MainRecyclerAdapter(list);
         binding.recyclerViewMain.setAdapter(MainRecyclerAdapter);
 
     }

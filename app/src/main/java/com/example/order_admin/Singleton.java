@@ -1,8 +1,5 @@
 package com.example.order_admin;
 
-
-import java.util.ArrayList;
-
 public class Singleton {
 
     private OrderNode selectedOrderList;
