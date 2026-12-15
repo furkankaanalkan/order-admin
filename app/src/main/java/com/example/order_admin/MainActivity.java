@@ -15,6 +15,8 @@ import com.example.order_admin.databinding.ActivityMainBinding;
 import com.example.order_admin.linkedList.OrderList;
 import com.example.order_admin.queue.FoodQueue;
 import com.example.order_admin.queue.FoodRequest;
+import com.example.order_admin.stack.CompletedOrderRecord;
+import com.example.order_admin.stack.CompletedOrderStack;
 
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
@@ -60,7 +62,7 @@ public class MainActivity extends AppCompatActivity {
         System.out.println("\n=== 4) Final list ===");
         list.printList();
         */
-
+        /*
         System.out.println("\n===== TASK 2: FOOD QUEUE =====");
 
         System.out.println("=== 1) Add 8 requests ===");
@@ -80,16 +82,59 @@ public class MainActivity extends AppCompatActivity {
         System.out.println("\n=== 3) Process (dequeue) 3 requests ===");
 
         for (int i = 0; i < 3; i++) {;
+
             FoodRequest temp = queue.dequeue();
+
             if (temp != null) {
                 System.out.printf("Order Id -> %d || Food Request Count -> %d || Request Time -> %d \n"
                         ,temp.orderId,temp.foodRequestCount,temp.requestTime);
             }
         }
 
+
         System.out.println("\n=== 4) Remaining queue ===");
         queue.printQueue();
         System.out.println("Size: " + queue.size());
+
+        */
+
+        CompletedOrderStack stack = new CompletedOrderStack();
+
+        System.out.println("\n===== TASK 3: COMPLETED ORDER STACK =====");
+
+        System.out.println("=== 1) Add 5 completed order records ===");
+        stack.push(new CompletedOrderRecord(101, "Ali", now));
+        stack.push(new CompletedOrderRecord(102, "Ayse", now + 1000));
+        stack.push(new CompletedOrderRecord(103, "Mehmet", now + 2000));
+        stack.push(new CompletedOrderRecord(104, "Zeynep", now + 3000));
+        stack.push(new CompletedOrderRecord(105, "Can", now + 4000));
+
+        System.out.println("\n=== 2) Stack before processing ===");
+        stack.printStack();
+
+        System.out.println("\n=== 3) Peek top record ===");
+
+        CompletedOrderRecord topRecord = stack.peek();
+
+        if (topRecord != null) {
+            System.out.printf("Order Id -> %d \nCustomer Name -> %s \nCompletion Time -> %d \n",
+                    topRecord.orderId, topRecord.customerName, topRecord.completionTime);
+        }
+
+        System.out.println("\n=== 4) Process (pop) 2 records ===");
+        for (int i = 0; i < 2; i++) {
+
+            CompletedOrderRecord temp = stack.pop();
+
+            if (temp != null) {
+                System.out.printf("Order Id : %d || Customer Name : %s || Completion Time : %d \n",
+                        temp.orderId, temp.customerName, temp.completionTime);
+            }
+        }
+
+        System.out.println("\n=== 5) Remaining stack ===");
+        stack.printStack();
+
 
         // connect activityMain with adapter class
         binding.recyclerViewMain.setLayoutManager(new LinearLayoutManager(this));

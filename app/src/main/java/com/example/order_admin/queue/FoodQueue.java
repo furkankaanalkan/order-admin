@@ -12,15 +12,15 @@ public class FoodQueue {
     }
 
     public void enqueue(FoodRequest request){
-        FoodRequestNode newnode = new FoodRequestNode(request);
+        FoodRequestNode newNode = new FoodRequestNode(request);
 
         if (head == null){
-            head = tail = newnode;
+            head = tail = newNode;
             return;
         }
         else {
-            tail.next = newnode;
-            tail = newnode;
+            tail.next = newNode;
+            tail = newNode;
         }
     }
 
