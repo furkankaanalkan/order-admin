@@ -12,6 +12,10 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.order_admin.databinding.ActivityMainBinding;
 
+import com.example.order_admin.linkedList.OrderList;
+import com.example.order_admin.queue.FoodQueue;
+import com.example.order_admin.queue.FoodRequest;
+
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
 
@@ -30,10 +34,13 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+
         // initialize list and adding item to list
         OrderList list = new OrderList();
+        FoodQueue queue = new FoodQueue();
         long now = System.currentTimeMillis();
 
+        /*
         System.out.println("=== 1) Add 5 orders ===");
         list.addOrder(new Order(101, "Ali", 1, 2, now));
         list.addOrder(new Order(102, "Ayse", 2, 4, now + 1000));
@@ -52,6 +59,37 @@ public class MainActivity extends AppCompatActivity {
 
         System.out.println("\n=== 4) Final list ===");
         list.printList();
+        */
+
+        System.out.println("\n===== TASK 2: FOOD QUEUE =====");
+
+        System.out.println("=== 1) Add 8 requests ===");
+        queue.enqueue(new FoodRequest(101, 2, now));
+        queue.enqueue(new FoodRequest(102, 1, now + 1000));
+        queue.enqueue(new FoodRequest(103, 4, now + 2000));
+        queue.enqueue(new FoodRequest(104, 3, now + 3000));
+        queue.enqueue(new FoodRequest(105, 5, now + 4000));
+        queue.enqueue(new FoodRequest(106, 2, now + 5000));
+        queue.enqueue(new FoodRequest(107, 1, now + 6000));
+        queue.enqueue(new FoodRequest(108, 3, now + 7000));
+
+        System.out.println("\n=== 2) Queue before processing ===");
+        queue.printQueue();
+        System.out.println("Size: " + queue.size());
+
+        System.out.println("\n=== 3) Process (dequeue) 3 requests ===");
+
+        for (int i = 0; i < 3; i++) {;
+            FoodRequest temp = queue.dequeue();
+            if (temp != null) {
+                System.out.printf("Order Id -> %d || Food Request Count -> %d || Request Time -> %d \n"
+                        ,temp.orderId,temp.foodRequestCount,temp.requestTime);
+            }
+        }
+
+        System.out.println("\n=== 4) Remaining queue ===");
+        queue.printQueue();
+        System.out.println("Size: " + queue.size());
 
         // connect activityMain with adapter class
         binding.recyclerViewMain.setLayoutManager(new LinearLayoutManager(this));

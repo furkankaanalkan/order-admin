@@ -1,4 +1,4 @@
-package com.example.order_admin;
+package com.example.order_admin.linkedList;
 
 public class Order {
     int orderId;

@@ -9,6 +9,8 @@ import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.order_admin.databinding.RecyclerRowBinding;
+import com.example.order_admin.linkedList.OrderList;
+import com.example.order_admin.linkedList.OrderNode;
 
 public class MainRecyclerAdapter extends RecyclerView.Adapter<MainRecyclerAdapter.MainRecyclerHolder> {
 

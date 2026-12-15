@@ -1,5 +1,7 @@
 package com.example.order_admin;
 
+import com.example.order_admin.linkedList.OrderNode;
+
 public class Singleton {
 
     private OrderNode selectedOrderList;
