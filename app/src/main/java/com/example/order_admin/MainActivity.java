@@ -12,9 +12,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.order_admin.databinding.ActivityMainBinding;
 
+import com.example.order_admin.linkedList.Order;
 import com.example.order_admin.linkedList.OrderList;
 import com.example.order_admin.queue.FoodQueue;
 import com.example.order_admin.queue.FoodRequest;
+import com.example.order_admin.sortingAlgorithm.RestaurantSystem;
 import com.example.order_admin.stack.CompletedOrderRecord;
 import com.example.order_admin.stack.CompletedOrderStack;
 
@@ -97,7 +99,7 @@ public class MainActivity extends AppCompatActivity {
         System.out.println("Size: " + queue.size());
 
         */
-
+        /*
         CompletedOrderStack stack = new CompletedOrderStack();
 
         System.out.println("\n===== TASK 3: COMPLETED ORDER STACK =====");
@@ -134,7 +136,47 @@ public class MainActivity extends AppCompatActivity {
 
         System.out.println("\n=== 5) Remaining stack ===");
         stack.printStack();
+        */
 
+        CompletedOrderStack stack = new CompletedOrderStack();
+        RestaurantSystem system = new RestaurantSystem(list, queue, stack);
+
+        System.out.println("\n===== TASK 4: INTEGRATED RESTAURANT SYSTEM =====");
+
+        System.out.println("=== 1) Add 10 orders (mixed orderTime) ===");
+        system.addOrder(new Order(101, "Ali", 1, 2, now + 5000));
+        system.addOrder(new Order(102, "Ayse", 2, 4, now + 1000));
+        system.addOrder(new Order(103, "Mehmet", 3, 1, now + 8000));
+        system.addOrder(new Order(104, "Zeynep", 4, 3, now + 3000));
+        system.addOrder(new Order(105, "Can", 5, 5, now + 9000));
+        system.addOrder(new Order(106, "Ece", 6, 2, now + 2000));
+        system.addOrder(new Order(107, "Burak", 7, 3, now + 7000));
+        system.addOrder(new Order(108, "Deniz", 8, 1, now));
+        system.addOrder(new Order(109, "Emre", 9, 4, now + 6000));
+        system.addOrder(new Order(110, "Selin", 10, 2, now + 4000));
+
+        System.out.println("\n=== 2) Add 5 food requests ===");
+        system.addFoodRequest(new FoodRequest(101, 2, now));
+        system.addFoodRequest(new FoodRequest(102, 4, now + 1000));
+        system.addFoodRequest(new FoodRequest(103, 1, now + 2000));
+        system.addFoodRequest(new FoodRequest(104, 3, now + 3000));
+        system.addFoodRequest(new FoodRequest(105, 5, now + 4000));
+
+        System.out.println("\n=== 3) Add 2 completed order records ===");
+        system.addCompletedOrder(new CompletedOrderRecord(99, "Ahmet", now - 2000));
+        system.addCompletedOrder(new CompletedOrderRecord(100, "Fatma", now - 1000));
+
+        System.out.println("\n=== 4) Process 4 food requests ===");
+        for (int i = 0; i < 4; i++) {
+            system.processFoodRequest();
+        }
+
+        System.out.println("\n=== 5) Final system state (before sorting) ===");
+        system.printSystemState();
+
+        System.out.println("\n=== 6) Remaining orders sorted by waiting time ===");
+        system.sortOrdersByWaitingTime();
+        list.printList();
 
         // connect activityMain with adapter class
         binding.recyclerViewMain.setLayoutManager(new LinearLayoutManager(this));

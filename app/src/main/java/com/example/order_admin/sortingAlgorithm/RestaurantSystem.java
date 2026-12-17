@@ -3,6 +3,7 @@ package com.example.order_admin.sortingAlgorithm;
 import com.example.order_admin.linkedList.Order;
 import com.example.order_admin.linkedList.OrderList;
 
+import com.example.order_admin.linkedList.OrderNode;
 import com.example.order_admin.queue.FoodQueue;
 import com.example.order_admin.queue.FoodRequest;
 
@@ -55,9 +56,30 @@ public class RestaurantSystem {
         }
     }
 
-    public void sortOrdersByWaitingTime(){}
+    public void sortOrdersByWaitingTime(){
 
-    public void printSystemState(){}
+        for(OrderNode i = orderList.getHead(); i != null ;i = i.next){
+            for (OrderNode j = i.next ; j != null ; j = j.next){
+                if (i.order.orderTime > j.order.orderTime){
+                    Order temp = i.order;
+                    i.order = j.order;
+                    j.order = temp;
+                }
+            }
+        }
+    }
+
+    public void printSystemState() {
+        System.out.println("<-- Active Orders -->");
+        orderList.printList();
+
+        System.out.println("<-- Food Queue -->");
+        foodQueue.printQueue();
+
+        System.out.println("<-- Completed Orders (Stack) -->");
+        completedStack.printStack();
+    }
+
 
 }
 

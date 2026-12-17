@@ -2,12 +2,20 @@ package com.example.order_admin.linkedList;
 
 public class OrderList {
 
-    OrderNode head;
-    OrderNode tail;
+    private OrderNode head;
+    private OrderNode tail;
 
     public OrderList(){
         head = null;
         tail = null;
+    }
+
+    public OrderNode getHead() {
+        return head;
+    }
+
+    public OrderNode getTail() {
+        return tail;
     }
 
     // adding item to linked list
