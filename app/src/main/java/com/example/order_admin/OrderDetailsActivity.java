@@ -1,5 +1,6 @@
 package com.example.order_admin;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
@@ -11,6 +12,10 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.order_admin.databinding.ActivityOrderDetailsBinding;
 import com.example.order_admin.linkedList.OrderNode;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
 public class OrderDetailsActivity extends AppCompatActivity {
 
@@ -33,17 +38,29 @@ public class OrderDetailsActivity extends AppCompatActivity {
 
         OrderNode order = Singleton.getInstance().getSelectedOrderList();
 
-        /*
-        binding.textView.setText(String.valueOf(order.order.orderId));
-        binding.textView2.setText(String.valueOf(order.order.customerName));
-        binding.textView3.setText(String.valueOf(order.order.tableNumber));
-        binding.textView3.setText(String.valueOf(order.order.itemCount));
-        binding.textView3.setText(String.valueOf(order.order.orderTime));
-        */
+        SimpleDateFormat sdf = new SimpleDateFormat("HH:mm:ss", Locale.getDefault());
+        String formattedTime = sdf.format(new Date(order.order.orderTime));
 
 
+        binding.orderId.setText(String.valueOf(order.order.orderId));
+        binding.customerName.setText(String.valueOf(order.order.customerName));
+        binding.tableNumber.setText(String.valueOf(order.order.tableNumber));
+        binding.itemCount.setText(String.valueOf(order.order.itemCount));
+        binding.orderTime.setText(formattedTime);
 
     };
 
+    public void backToHome(View view){
+        Intent intent  = new Intent(this , MainActivity.class);
+        startActivity(intent);
+    }
+
 
 }
+
+
+
+
+
+
+
