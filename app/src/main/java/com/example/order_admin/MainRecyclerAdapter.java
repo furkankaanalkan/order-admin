@@ -38,10 +38,10 @@ public class MainRecyclerAdapter extends RecyclerView.Adapter<MainRecyclerAdapte
             public void onClick(View v) {
                 Intent intent = new Intent(holder.itemView.getContext() ,OrderDetailsActivity.class);
 
-                OrderNode onClickLinkedList = orderList.onPositionObject(holder.getAdapterPosition());
+                OrderNode onClickLinked = orderList.onPositionObject(holder.getAdapterPosition());
 
                 Singleton singleton = Singleton.getInstance();
-                singleton.setSelectedOrderList(onClickLinkedList);
+                singleton.setSelectedOrderNode(onClickLinked);
 
 
                 holder.itemView.getContext().startActivity(intent);
