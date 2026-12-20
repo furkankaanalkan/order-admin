@@ -12,23 +12,23 @@ import com.example.order_admin.databinding.RecyclerRowBinding;
 import com.example.order_admin.linkedList.OrderList;
 import com.example.order_admin.linkedList.OrderNode;
 
-public class MainRecyclerAdapter extends RecyclerView.Adapter<MainRecyclerAdapter.MainRecyclerHolder> {
+public class MainLinkedAdapter extends RecyclerView.Adapter<MainLinkedAdapter.MainRecyclerHolder> {
 
     OrderList orderList;
 
-    public MainRecyclerAdapter (OrderList orderList) {
+    public MainLinkedAdapter(OrderList orderList) {
         this.orderList = orderList;
     }
 
 
     @Override
-    public MainRecyclerAdapter.MainRecyclerHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+    public MainLinkedAdapter.MainRecyclerHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         RecyclerRowBinding recyclerRowBinding = RecyclerRowBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
-        return new MainRecyclerAdapter.MainRecyclerHolder(recyclerRowBinding);
+        return new MainLinkedAdapter.MainRecyclerHolder(recyclerRowBinding);
     }
 
     @Override
-    public void onBindViewHolder(MainRecyclerAdapter.MainRecyclerHolder holder, int position) {
+    public void onBindViewHolder(MainLinkedAdapter.MainRecyclerHolder holder, int position) {
 
         int name = orderList.findPosition(position);
         holder.binding.layoutRow.setText(String.valueOf(name));

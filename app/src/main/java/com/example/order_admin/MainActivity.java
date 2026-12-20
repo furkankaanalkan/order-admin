@@ -1,9 +1,8 @@
 package com.example.order_admin;
 
-import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -11,7 +10,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.lifecycle.ViewTreeViewModelStoreOwner;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.order_admin.databinding.ActivityMainBinding;
@@ -26,7 +24,7 @@ import com.example.order_admin.stack.CompletedOrderStack;
 
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
-    MainRecyclerAdapter mainRecyclerAdapter;
+    MainLinkedAdapter mainLinkedAdapter;
     RestaurantSystem system;
 
     @Override
@@ -43,6 +41,15 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        binding.indicatorActive.setVisibility(View.VISIBLE);
+        binding.indicatorQueue.setVisibility(View.INVISIBLE);
+        binding.indicatorCompleted.setVisibility(View.INVISIBLE);
+
+        binding.tabActiveText.setTextColor(Color.parseColor("#1D4ED8"));
+        binding.tabQueueText.setTextColor(Color.parseColor("#9CA3AF"));
+        binding.tabCompletedText.setTextColor(Color.parseColor("#9CA3AF"));
+
 
 
         // initialize list and adding item to list
@@ -87,8 +94,8 @@ public class MainActivity extends AppCompatActivity {
 
         // connect activityMain with adapter class
         binding.recyclerViewMain.setLayoutManager(new LinearLayoutManager(this));
-        mainRecyclerAdapter = new MainRecyclerAdapter(list);
-        binding.recyclerViewMain.setAdapter(mainRecyclerAdapter);
+        mainLinkedAdapter = new MainLinkedAdapter(list);
+        binding.recyclerViewMain.setAdapter(mainLinkedAdapter);
 
     }
 
@@ -99,12 +106,12 @@ public class MainActivity extends AppCompatActivity {
         binding.activeCount.setText(String.valueOf(singleton.getSelectedList().findSize()));
         binding.queueCount.setText(String.valueOf(singleton.getSelectedQueue().size()));
         binding.completedCount.setText(String.valueOf(singleton.getSelectedCompletedOrderStack().findsize()));
-        mainRecyclerAdapter.notifyDataSetChanged();
+        mainLinkedAdapter.notifyDataSetChanged();
     }
 
     public void sort(View view){
         system.sortOrdersByWaitingTime();
-        mainRecyclerAdapter.notifyDataSetChanged();
+        mainLinkedAdapter.notifyDataSetChanged();
     }
     public void search(View view){
         OrderList tempList = new OrderList();
@@ -116,15 +123,15 @@ public class MainActivity extends AppCompatActivity {
         try {
             if (editText.isEmpty()){
                 Toast.makeText(this, "Please enter a number", Toast.LENGTH_SHORT).show();
-                mainRecyclerAdapter = new MainRecyclerAdapter(list);
-                binding.recyclerViewMain.setAdapter(mainRecyclerAdapter);
+                mainLinkedAdapter = new MainLinkedAdapter(list);
+                binding.recyclerViewMain.setAdapter(mainLinkedAdapter);
                 return;
             }
 
             if (list.findOrder(Integer.valueOf(editText)) == null){
                 Toast.makeText(this, "Order Not Found", Toast.LENGTH_SHORT).show();
-                mainRecyclerAdapter = new MainRecyclerAdapter(list);
-                binding.recyclerViewMain.setAdapter(mainRecyclerAdapter);
+                mainLinkedAdapter = new MainLinkedAdapter(list);
+                binding.recyclerViewMain.setAdapter(mainLinkedAdapter);
                 return;
             }
         }
@@ -137,9 +144,29 @@ public class MainActivity extends AppCompatActivity {
 
         tempList.addOrder(order);
 
-        mainRecyclerAdapter = new MainRecyclerAdapter(tempList);
-        binding.recyclerViewMain.setAdapter(mainRecyclerAdapter);
-        mainRecyclerAdapter.notifyDataSetChanged();
+        mainLinkedAdapter = new MainLinkedAdapter(tempList);
+        binding.recyclerViewMain.setAdapter(mainLinkedAdapter);
+        mainLinkedAdapter.notifyDataSetChanged();
+
+    }
+
+
+    public void tornOnActive(View view){
+        Singleton singleton = Singleton.getInstance();
+        OrderList list = singleton.getSelectedList();
+
+        binding.indicatorActive.setVisibility(View.VISIBLE);
+        binding.indicatorQueue.setVisibility(View.INVISIBLE);
+        binding.indicatorCompleted.setVisibility(View.INVISIBLE);
+
+        binding.tabActiveText.setTextColor(Color.parseColor("#1D4ED8"));
+        binding.tabQueueText.setTextColor(Color.parseColor("#9CA3AF"));
+        binding.tabCompletedText.setTextColor(Color.parseColor("#9CA3AF"));
+
+        mainLinkedAdapter = new MainLinkedAdapter(list);
+        binding.recyclerViewMain.setAdapter(mainLinkedAdapter);
+        mainLinkedAdapter.notifyDataSetChanged();
+
 
     }
 
