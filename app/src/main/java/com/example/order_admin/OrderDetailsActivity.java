@@ -11,7 +11,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.order_admin.databinding.ActivityOrderDetailsBinding;
+import com.example.order_admin.linkedList.OrderList;
 import com.example.order_admin.linkedList.OrderNode;
+import com.example.order_admin.queue.FoodRequest;
+import com.example.order_admin.sortingAlgorithm.RestaurantSystem;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -36,7 +39,7 @@ public class OrderDetailsActivity extends AppCompatActivity {
             return insets;
         });
 
-        OrderNode order = Singleton.getInstance().getSelectedOrderList();
+        OrderNode order = Singleton.getInstance().getSelectedOrderNode();
 
         SimpleDateFormat sdf = new SimpleDateFormat("HH:mm:ss", Locale.getDefault());
         String formattedTime = sdf.format(new Date(order.order.orderTime));
@@ -51,8 +54,33 @@ public class OrderDetailsActivity extends AppCompatActivity {
     };
 
     public void backToHome(View view){
-        Intent intent  = new Intent(this , MainActivity.class);
+        finish();
+    }
+
+
+    public void sendToKitchen(View view){
+        Singleton singleton = Singleton.getInstance();
+        RestaurantSystem system = singleton.getSelectedSystem();
+        OrderNode order = singleton.getSelectedOrderNode();
+
+        system.addFoodRequest(new FoodRequest(order.order.orderId,order.order.itemCount,System.currentTimeMillis()));
+
+        finish();
+    }
+
+    public void deleteOrder(View view){
+        Singleton singleton = Singleton.getInstance();
+
+        OrderNode order = singleton.getSelectedOrderNode();
+        OrderList list = singleton.getSelectedList();
+
+        list.removeOrder(order.order.orderId);
+        finish();
+
+        /*
+        Intent intent = new Intent(this,MainActivity.class);
         startActivity(intent);
+        */
     }
 
 
