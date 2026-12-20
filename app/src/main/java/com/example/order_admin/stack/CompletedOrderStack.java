@@ -1,5 +1,7 @@
 package com.example.order_admin.stack;
 
+import com.example.order_admin.queue.FoodRequestNode;
+
 public class CompletedOrderStack {
 
     CompletedOrderNode top;
@@ -63,6 +65,32 @@ public class CompletedOrderStack {
             temp = temp.next;
         }
         return count;
+    }
+
+    public int findPosition(int position){
+        CompletedOrderNode temp = top;
+        int count = 0;
+        while (temp != null){
+            if (count == position){
+                return temp.record.orderId;
+            }
+            count++;
+            temp = temp.next;
+        }
+        return -1;
+    }
+
+    public CompletedOrderNode onPositionObject(int position){
+        CompletedOrderNode temp = top;
+        int count = 0;
+        while (temp != null){
+            if (count == position){
+                return temp;
+            }
+            count++;
+            temp = temp.next;
+        }
+        return temp;
     }
 }
 

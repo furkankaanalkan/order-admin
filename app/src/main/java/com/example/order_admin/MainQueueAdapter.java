@@ -8,7 +8,6 @@ import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.order_admin.databinding.RecyclerRowBinding;
-import com.example.order_admin.linkedList.OrderNode;
 import com.example.order_admin.queue.FoodQueue;
 import com.example.order_admin.queue.FoodRequestNode;
 
@@ -25,6 +24,7 @@ public class MainQueueAdapter extends RecyclerView.Adapter<MainQueueAdapter.Main
         RecyclerRowBinding recyclerRowBinding = RecyclerRowBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
         return new MainQueueAdapter.MainQueueHolder(recyclerRowBinding);
     }
+
     @Override
     public void onBindViewHolder(MainQueueAdapter.MainQueueHolder holder, int position) {
         int name = queue.findPosition(position);

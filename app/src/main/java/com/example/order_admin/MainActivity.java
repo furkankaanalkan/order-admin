@@ -26,6 +26,7 @@ public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
     MainLinkedAdapter mainLinkedAdapter;
     MainQueueAdapter mainQueueAdapter;
+    MainStackAdapter mainStackAdapter;
     RestaurantSystem system;
 
     @Override
@@ -186,6 +187,24 @@ public class MainActivity extends AppCompatActivity {
         mainQueueAdapter = new MainQueueAdapter(queue);
         binding.recyclerViewMain.setAdapter(mainQueueAdapter);
         mainQueueAdapter.notifyDataSetChanged();
+    }
+
+    public void turnOnStack(View view){
+        Singleton singleton = Singleton.getInstance();
+        CompletedOrderStack stack = singleton.getSelectedCompletedOrderStack();
+
+        binding.indicatorActive.setVisibility(View.INVISIBLE);
+        binding.indicatorQueue.setVisibility(View.INVISIBLE);
+        binding.indicatorCompleted.setVisibility(View.VISIBLE);
+
+        binding.tabActiveText.setTextColor(Color.parseColor("#9CA3AF"));
+        binding.tabQueueText.setTextColor(Color.parseColor("#9CA3AF"));
+        binding.tabCompletedText.setTextColor(Color.parseColor("#047857"));
+
+        mainStackAdapter = new MainStackAdapter(stack);
+        binding.recyclerViewMain.setAdapter(mainStackAdapter);
+        mainStackAdapter.notifyDataSetChanged();
+
     }
 
 
