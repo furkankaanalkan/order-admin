@@ -416,11 +416,12 @@
 
     <!-- Yeni Sipariş Ekleme Butonu -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAdd"
+        android:id="@+id/miniAdd"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="20dp"
         android:contentDescription="Yeni sipariş ekle"
+        android:onClick="addButon"
         android:src="@android:drawable/ic_input_add"
         app:backgroundTint="#2563EB"
         app:layout_constraintBottom_toBottomOf="parent"

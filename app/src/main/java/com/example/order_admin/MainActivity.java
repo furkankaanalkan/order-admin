@@ -1,5 +1,6 @@
 package com.example.order_admin;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -211,6 +212,11 @@ public class MainActivity extends AppCompatActivity {
         binding.recyclerViewMain.setAdapter(mainStackAdapter);
         mainStackAdapter.notifyDataSetChanged();
 
+    }
+
+    public void addButon(View view){
+        Intent intent = new Intent(this,AddActivity.class);
+        startActivity(intent);
     }
 
 
