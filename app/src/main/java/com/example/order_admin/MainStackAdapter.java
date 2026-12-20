@@ -8,7 +8,6 @@ import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.order_admin.databinding.RecyclerRowBinding;
-import com.example.order_admin.queue.FoodRequestNode;
 import com.example.order_admin.stack.CompletedOrderNode;
 import com.example.order_admin.stack.CompletedOrderStack;
 

@@ -161,6 +161,8 @@ public class MainActivity extends AppCompatActivity {
         binding.indicatorQueue.setVisibility(View.INVISIBLE);
         binding.indicatorCompleted.setVisibility(View.INVISIBLE);
 
+        binding.btnSort.setVisibility(View.VISIBLE);
+
         binding.tabActiveText.setTextColor(Color.parseColor("#1D4ED8"));
         binding.tabQueueText.setTextColor(Color.parseColor("#9CA3AF"));
         binding.tabCompletedText.setTextColor(Color.parseColor("#9CA3AF"));
@@ -180,6 +182,8 @@ public class MainActivity extends AppCompatActivity {
         binding.indicatorQueue.setVisibility(View.VISIBLE);
         binding.indicatorCompleted.setVisibility(View.INVISIBLE);
 
+        binding.btnSort.setVisibility(View.GONE);
+
         binding.tabActiveText.setTextColor(Color.parseColor("#9CA3AF"));
         binding.tabQueueText.setTextColor(Color.parseColor("#B45309"));
         binding.tabCompletedText.setTextColor(Color.parseColor("#9CA3AF"));
@@ -196,6 +200,8 @@ public class MainActivity extends AppCompatActivity {
         binding.indicatorActive.setVisibility(View.INVISIBLE);
         binding.indicatorQueue.setVisibility(View.INVISIBLE);
         binding.indicatorCompleted.setVisibility(View.VISIBLE);
+
+        binding.btnSort.setVisibility(View.GONE);
 
         binding.tabActiveText.setTextColor(Color.parseColor("#9CA3AF"));
         binding.tabQueueText.setTextColor(Color.parseColor("#9CA3AF"));
