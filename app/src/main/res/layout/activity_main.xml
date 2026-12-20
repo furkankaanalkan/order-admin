@@ -52,9 +52,11 @@
             app:strokeWidth="1dp">
 
             <LinearLayout
+                android:id="@+id/activeBlock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
+                android:onClick="tornOnActive"
                 android:orientation="vertical"
                 android:paddingTop="14dp"
                 android:paddingBottom="14dp">
@@ -97,9 +99,11 @@
             app:strokeWidth="1dp">
 
             <LinearLayout
+                android:id="@+id/queueBlock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
+                android:onClick="turnOnQueue"
                 android:orientation="vertical"
                 android:paddingTop="14dp"
                 android:paddingBottom="14dp">
@@ -141,6 +145,7 @@
             app:strokeWidth="1dp">
 
             <LinearLayout
+                android:id="@+id/complatedBlock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"

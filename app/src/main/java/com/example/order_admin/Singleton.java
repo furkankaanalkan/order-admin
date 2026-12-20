@@ -3,14 +3,17 @@ package com.example.order_admin;
 import com.example.order_admin.linkedList.OrderList;
 import com.example.order_admin.linkedList.OrderNode;
 import com.example.order_admin.queue.FoodQueue;
+import com.example.order_admin.queue.FoodRequestNode;
 import com.example.order_admin.sortingAlgorithm.RestaurantSystem;
+import com.example.order_admin.stack.CompletedOrderNode;
 import com.example.order_admin.stack.CompletedOrderStack;
 
 public class Singleton {
 
     private OrderNode selectedOrderNode;
+    private FoodRequestNode selectedFootRequestCode;
+    private CompletedOrderNode selectedCompletedOrderNode;
     private RestaurantSystem selectedSystem;
-
     private OrderList selectedList;
     private FoodQueue selectedQueue;
     private CompletedOrderStack selectedCompletedOrderStack;
@@ -25,6 +28,22 @@ public class Singleton {
     }
     public void setSelectedOrderNode(OrderNode selectedOrderNode){
         this.selectedOrderNode = selectedOrderNode;
+    }
+
+    public void setSelectedFootRequestCode(FoodRequestNode selectedFootRequestCode) {
+        this.selectedFootRequestCode = selectedFootRequestCode;
+    }
+
+    public FoodRequestNode getSelectedFootRequestCode() {
+        return selectedFootRequestCode;
+    }
+
+    public void setSelectedCompletedOrderNode(CompletedOrderNode selectedCompletedOrderNode) {
+        this.selectedCompletedOrderNode = selectedCompletedOrderNode;
+    }
+
+    public CompletedOrderNode getSelectedCompletedOrderNode() {
+        return selectedCompletedOrderNode;
     }
     public RestaurantSystem getSelectedSystem() {
         return selectedSystem;

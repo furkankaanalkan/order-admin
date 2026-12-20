@@ -1,5 +1,7 @@
 package com.example.order_admin.queue;
 
+import com.example.order_admin.linkedList.OrderNode;
+
 public class FoodQueue {
 
     FoodRequestNode head;
@@ -59,6 +61,32 @@ public class FoodQueue {
                     ,temp.request.orderId,temp.request.foodRequestCount,temp.request.requestTime);
             temp = temp.next;
         }
+    }
+
+    public int findPosition(int position){
+        FoodRequestNode temp = head;
+        int count = 0;
+        while (temp != null){
+            if (count == position){
+                return temp.request.orderId;
+            }
+            count++;
+            temp = temp.next;
+        }
+        return -1;
+    }
+
+    public FoodRequestNode onPositionObject(int position){
+        FoodRequestNode temp = head;
+        int count = 0;
+        while (temp != null){
+            if (count == position){
+                return temp;
+            }
+            count++;
+            temp = temp.next;
+        }
+        return temp;
     }
 
 
