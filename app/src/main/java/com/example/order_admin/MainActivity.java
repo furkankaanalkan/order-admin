@@ -1,13 +1,17 @@
 package com.example.order_admin;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewTreeViewModelStoreOwner;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.order_admin.databinding.ActivityMainBinding;
@@ -22,6 +26,7 @@ import com.example.order_admin.stack.CompletedOrderStack;
 
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
+    MainRecyclerAdapter mainRecyclerAdapter;
     RestaurantSystem system;
 
     @Override
@@ -60,6 +65,8 @@ public class MainActivity extends AppCompatActivity {
         system.addOrder(new Order(109, "Emre", 9, 4, now + 6000));
         system.addOrder(new Order(110, "Selin", 10, 2, now + 4000));
 
+
+
         system.addFoodRequest(new FoodRequest(101, 2, now));
         system.addFoodRequest(new FoodRequest(102, 4, now + 1000));
         system.addFoodRequest(new FoodRequest(103, 1, now + 2000));
@@ -70,20 +77,70 @@ public class MainActivity extends AppCompatActivity {
         system.addCompletedOrder(new CompletedOrderRecord(100, "Fatma", now - 1000));
 
 
-        for (int i = 0; i < 4; i++) {
-            system.processFoodRequest();
-        }
+
+        Singleton singleton = Singleton.getInstance();
+        singleton.setSelectedSystem(system);
+        singleton.setSelectedList(list);
+        singleton.setSelectedQueue(queue);
+        singleton.setSelectedCompletedOrderStack(stack);
 
 
         // connect activityMain with adapter class
         binding.recyclerViewMain.setLayoutManager(new LinearLayoutManager(this));
-        MainRecyclerAdapter MainRecyclerAdapter = new MainRecyclerAdapter(list);
-        binding.recyclerViewMain.setAdapter(MainRecyclerAdapter);
+        mainRecyclerAdapter = new MainRecyclerAdapter(list);
+        binding.recyclerViewMain.setAdapter(mainRecyclerAdapter);
 
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Singleton singleton = Singleton.getInstance();
+        binding.activeCount.setText(String.valueOf(singleton.getSelectedList().findSize()));
+        binding.queueCount.setText(String.valueOf(singleton.getSelectedQueue().size()));
+        binding.completedCount.setText(String.valueOf(singleton.getSelectedCompletedOrderStack().findsize()));
+        mainRecyclerAdapter.notifyDataSetChanged();
     }
 
     public void sort(View view){
         system.sortOrdersByWaitingTime();
+        mainRecyclerAdapter.notifyDataSetChanged();
+    }
+    public void search(View view){
+        OrderList tempList = new OrderList();
+        Singleton singleton = Singleton.getInstance();
+        OrderList list = singleton.getSelectedList();
+
+        String editText = binding.searchOrderId.getText().toString().trim();
+
+        try {
+            if (editText.isEmpty()){
+                Toast.makeText(this, "Please enter a number", Toast.LENGTH_SHORT).show();
+                mainRecyclerAdapter = new MainRecyclerAdapter(list);
+                binding.recyclerViewMain.setAdapter(mainRecyclerAdapter);
+                return;
+            }
+
+            if (list.findOrder(Integer.valueOf(editText)) == null){
+                Toast.makeText(this, "Order Not Found", Toast.LENGTH_SHORT).show();
+                mainRecyclerAdapter = new MainRecyclerAdapter(list);
+                binding.recyclerViewMain.setAdapter(mainRecyclerAdapter);
+                return;
+            }
+        }
+        catch (NumberFormatException e){
+            Toast.makeText(this, "Too Long", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Order order =  list.findOrder(Integer.valueOf(editText));
+
+        tempList.addOrder(order);
+
+        mainRecyclerAdapter = new MainRecyclerAdapter(tempList);
+        binding.recyclerViewMain.setAdapter(mainRecyclerAdapter);
+        mainRecyclerAdapter.notifyDataSetChanged();
+
     }
 
 
