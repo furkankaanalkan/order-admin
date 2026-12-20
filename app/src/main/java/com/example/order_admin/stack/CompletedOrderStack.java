@@ -54,6 +54,16 @@ public class CompletedOrderStack {
             return;
         }
     }
+
+    public int findsize(){
+        CompletedOrderNode temp = top;
+        int count = 0;
+        while (temp != null){
+            count++;
+            temp = temp.next;
+        }
+        return count;
+    }
 }
 
 
