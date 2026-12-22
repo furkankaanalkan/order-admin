@@ -14,6 +14,7 @@ import com.example.order_admin.linkedList.OrderNode;
 
 public class MainLinkedAdapter extends RecyclerView.Adapter<MainLinkedAdapter.MainRecyclerHolder> {
 
+
     OrderList orderList;
 
     public MainLinkedAdapter(OrderList orderList) {
@@ -42,7 +43,7 @@ public class MainLinkedAdapter extends RecyclerView.Adapter<MainLinkedAdapter.Ma
 
                 Singleton singleton = Singleton.getInstance();
                 singleton.setSelectedOrderNode(onClickLinked);
-
+                intent.putExtra("source", "active");
 
                 holder.itemView.getContext().startActivity(intent);
             }

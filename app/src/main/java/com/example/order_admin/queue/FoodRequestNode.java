@@ -2,8 +2,8 @@ package com.example.order_admin.queue;
 
 public class FoodRequestNode {
 
-    FoodRequest request;
-    FoodRequestNode next;
+    public FoodRequest request;
+    public FoodRequestNode next;
 
     public FoodRequestNode (FoodRequest request){
         this.request = request;

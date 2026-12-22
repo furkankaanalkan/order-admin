@@ -38,7 +38,7 @@ public class MainStackAdapter extends RecyclerView.Adapter<MainStackAdapter.Main
 
                 Singleton singleton = Singleton.getInstance();
                 singleton.setSelectedCompletedOrderNode(onClickLinked);
-
+                intent.putExtra("source", "stack");
 
                 holder.itemView.getContext().startActivity(intent);
             }

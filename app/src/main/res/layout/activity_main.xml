@@ -414,6 +414,28 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tabRow" />
 
+    <!-- Kuyruktan Sıradakini Bitirme Butonu (FIFO) -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/btnFinishQueue"
+        android:layout_width="wrap_content"
+        android:layout_height="56dp"
+        android:layout_margin="20dp"
+        android:contentDescription="Kuyruktaki ilk siparişi bitir"
+        android:gravity="center"
+        android:onClick="queueFinishButton"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:text="Sıradakini Bitir"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:backgroundTint="#059669"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:visibility="visible" />
+
     <!-- Yeni Sipariş Ekleme Butonu -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/miniAdd"

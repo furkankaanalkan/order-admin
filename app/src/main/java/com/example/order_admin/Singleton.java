@@ -11,7 +11,7 @@ import com.example.order_admin.stack.CompletedOrderStack;
 public class Singleton {
 
     private OrderNode selectedOrderNode;
-    private FoodRequestNode selectedFootRequestCode;
+    private FoodRequestNode selectedFootRequestNode;
     private CompletedOrderNode selectedCompletedOrderNode;
     private RestaurantSystem selectedSystem;
     private OrderList selectedList;
@@ -30,12 +30,12 @@ public class Singleton {
         this.selectedOrderNode = selectedOrderNode;
     }
 
-    public void setSelectedFootRequestCode(FoodRequestNode selectedFootRequestCode) {
-        this.selectedFootRequestCode = selectedFootRequestCode;
+    public void setSelectedFootRequestNode(FoodRequestNode selectedFootRequestNode) {
+        this.selectedFootRequestNode = selectedFootRequestNode;
     }
 
-    public FoodRequestNode getSelectedFootRequestCode() {
-        return selectedFootRequestCode;
+    public FoodRequestNode getSelectedFootRequestNode() {
+        return selectedFootRequestNode;
     }
 
     public void setSelectedCompletedOrderNode(CompletedOrderNode selectedCompletedOrderNode) {

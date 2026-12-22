@@ -1,8 +1,8 @@
 package com.example.order_admin.stack;
 
 public class CompletedOrderNode {
-    CompletedOrderRecord record;
-    CompletedOrderNode next;
+    public CompletedOrderRecord record;
+    public CompletedOrderNode next;
 
     public CompletedOrderNode (CompletedOrderRecord record){
 

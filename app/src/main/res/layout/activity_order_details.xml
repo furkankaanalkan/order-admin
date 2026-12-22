@@ -81,6 +81,7 @@
 
             <!-- Özet Kartı (ID + Müşteri Adı) -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/summaryCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardBackgroundColor="#EEF2FF"
@@ -92,6 +93,7 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:onClick="quickFinishOrder"
                     android:orientation="vertical"
                     android:padding="20dp">
 
@@ -115,6 +117,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/orderStatus"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
@@ -152,6 +155,7 @@
 
                     <!-- Masa Numarası -->
                     <LinearLayout
+                        android:id="@+id/orderBox1"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
@@ -159,6 +163,7 @@
                         android:padding="16dp">
 
                         <TextView
+                            android:id="@+id/firstHintBox"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -185,6 +190,7 @@
 
                     <!-- Ürün Sayısı -->
                     <LinearLayout
+                        android:id="@+id/orderBox2"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
@@ -192,6 +198,7 @@
                         android:padding="16dp">
 
                         <TextView
+                            android:id="@+id/secondHintBox"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -218,6 +225,7 @@
 
                     <!-- Sipariş Saati -->
                     <LinearLayout
+                        android:id="@+id/orderBox3"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
@@ -225,6 +233,7 @@
                         android:padding="16dp">
 
                         <TextView
+                            android:id="@+id/thirdHintBox"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -246,6 +255,7 @@
 
             <!-- Bilgilendirme Notu -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/infoCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
@@ -256,6 +266,7 @@
                 app:strokeWidth="1dp">
 
                 <TextView
+                    android:id="@+id/infoText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="14dp"
@@ -282,20 +293,51 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSendToKitchen"
+        <!-- Üst Aksiyon Satırı (Tekli veya İkili) -->
+        <LinearLayout
+            android:id="@+id/topActionRow"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:onClick="sendToKitchen"
-            android:text="Mutfağa İstek Gönder"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            app:backgroundTint="#D97706"
-            app:cornerRadius="12dp" />
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSendToKitchen"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:onClick="sendToKitchen"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="Mutfağa İstek Gönder"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="#D97706"
+                app:cornerRadius="12dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCompleteOrder"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:onClick="quickFinishOrder"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="Bitir"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="#059669"
+                app:cornerRadius="12dp" />
+        </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDeleteOrder"

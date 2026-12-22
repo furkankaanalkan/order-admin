@@ -19,6 +19,7 @@ import com.example.order_admin.linkedList.Order;
 import com.example.order_admin.linkedList.OrderList;
 import com.example.order_admin.queue.FoodQueue;
 import com.example.order_admin.queue.FoodRequest;
+import com.example.order_admin.queue.FoodRequestNode;
 import com.example.order_admin.sortingAlgorithm.RestaurantSystem;
 import com.example.order_admin.stack.CompletedOrderRecord;
 import com.example.order_admin.stack.CompletedOrderStack;
@@ -29,7 +30,6 @@ public class MainActivity extends AppCompatActivity {
     MainQueueAdapter mainQueueAdapter;
     MainStackAdapter mainStackAdapter;
     RestaurantSystem system;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -97,8 +97,15 @@ public class MainActivity extends AppCompatActivity {
 
         // connect activityMain with adapter class
         binding.recyclerViewMain.setLayoutManager(new LinearLayoutManager(this));
+
         mainLinkedAdapter = new MainLinkedAdapter(list);
+
+
+        mainQueueAdapter = new MainQueueAdapter(queue);
+
+        mainStackAdapter = new MainStackAdapter(stack);
         binding.recyclerViewMain.setAdapter(mainLinkedAdapter);
+
 
     }
 
@@ -109,7 +116,17 @@ public class MainActivity extends AppCompatActivity {
         binding.activeCount.setText(String.valueOf(singleton.getSelectedList().findSize()));
         binding.queueCount.setText(String.valueOf(singleton.getSelectedQueue().size()));
         binding.completedCount.setText(String.valueOf(singleton.getSelectedCompletedOrderStack().findsize()));
-        mainLinkedAdapter.notifyDataSetChanged();
+
+        if (mainLinkedAdapter != null) {
+            mainLinkedAdapter.notifyDataSetChanged();
+        }
+        if (mainQueueAdapter != null) {
+            mainQueueAdapter.notifyDataSetChanged();
+        }
+        if (mainStackAdapter != null) {
+            mainStackAdapter.notifyDataSetChanged();
+        }
+
     }
 
     public void sort(View view){
@@ -161,6 +178,7 @@ public class MainActivity extends AppCompatActivity {
         binding.indicatorActive.setVisibility(View.VISIBLE);
         binding.indicatorQueue.setVisibility(View.INVISIBLE);
         binding.indicatorCompleted.setVisibility(View.INVISIBLE);
+        binding.btnFinishQueue.setVisibility(View.GONE);
 
         binding.btnSort.setVisibility(View.VISIBLE);
 
@@ -179,6 +197,7 @@ public class MainActivity extends AppCompatActivity {
         Singleton singleton = Singleton.getInstance();
         FoodQueue queue = singleton.getSelectedQueue();
 
+        binding.btnFinishQueue.setVisibility(View.VISIBLE);
         binding.indicatorActive.setVisibility(View.INVISIBLE);
         binding.indicatorQueue.setVisibility(View.VISIBLE);
         binding.indicatorCompleted.setVisibility(View.INVISIBLE);
@@ -198,6 +217,7 @@ public class MainActivity extends AppCompatActivity {
         Singleton singleton = Singleton.getInstance();
         CompletedOrderStack stack = singleton.getSelectedCompletedOrderStack();
 
+        binding.btnFinishQueue.setVisibility(View.GONE);
         binding.indicatorActive.setVisibility(View.INVISIBLE);
         binding.indicatorQueue.setVisibility(View.INVISIBLE);
         binding.indicatorCompleted.setVisibility(View.VISIBLE);
@@ -217,6 +237,27 @@ public class MainActivity extends AppCompatActivity {
     public void addButon(View view){
         Intent intent = new Intent(this,AddActivity.class);
         startActivity(intent);
+    }
+
+    public void queueFinishButton(View view){
+        Singleton singleton = Singleton.getInstance();
+        FoodQueue queue = singleton.getSelectedQueue();
+        OrderList orderList = singleton.getSelectedList();
+        FoodRequest temp = queue.dequeue();
+        long now = System.currentTimeMillis();
+
+        system.addCompletedOrder(new CompletedOrderRecord(temp.orderId,orderList.findOrder(temp.orderId).customerName,now));
+        orderList.removeOrder(temp.orderId);
+
+        binding.activeCount.setText(String.valueOf(singleton.getSelectedList().findSize()));
+        binding.queueCount.setText(String.valueOf(singleton.getSelectedQueue().size()));
+        binding.completedCount.setText(String.valueOf(singleton.getSelectedCompletedOrderStack().findsize()));
+
+
+
+        mainQueueAdapter.notifyDataSetChanged();
+        mainStackAdapter.notifyDataSetChanged();
+
     }
 
 

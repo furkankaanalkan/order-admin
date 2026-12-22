@@ -38,8 +38,8 @@ public class MainQueueAdapter extends RecyclerView.Adapter<MainQueueAdapter.Main
                 FoodRequestNode onClickLinked = queue.onPositionObject(holder.getAdapterPosition());
 
                 Singleton singleton = Singleton.getInstance();
-                singleton.setSelectedFootRequestCode(onClickLinked);
-
+                singleton.setSelectedFootRequestNode(onClickLinked);
+                intent.putExtra("source", "queue");
 
                 holder.itemView.getContext().startActivity(intent);
             }
