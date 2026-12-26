@@ -10,6 +10,7 @@ public class CompletedOrderStack {
         this.top = null;
     }
 
+    // method to add object into stack
     public void push(CompletedOrderRecord record){
         CompletedOrderNode newNode = new CompletedOrderNode(record);
 
@@ -24,6 +25,7 @@ public class CompletedOrderStack {
         }
     }
 
+    // method to delete object from the stack
     public CompletedOrderRecord pop(){
         if (top == null) {
             return null;
@@ -35,6 +37,7 @@ public class CompletedOrderStack {
         }
     }
 
+    // method to return the top
     public CompletedOrderRecord peek(){
         if (top == null) {
             return null;
@@ -42,6 +45,7 @@ public class CompletedOrderStack {
         return top.record;
     }
 
+    // method to print all object in stack list
     public void printStack(){
         CompletedOrderNode temp = top;
         if (top == null){
@@ -57,6 +61,7 @@ public class CompletedOrderStack {
         }
     }
 
+    // method to find stack size
     public int findsize(){
         CompletedOrderNode temp = top;
         int count = 0;
@@ -66,33 +71,27 @@ public class CompletedOrderStack {
         }
         return count;
     }
-
-    public int findPosition(int position){
+    // method to find object with given id and return the find object
+    public CompletedOrderNode findObject(int id){
         CompletedOrderNode temp = top;
-        int count = 0;
-        while (temp != null){
-            if (count == position){
-                return temp.record.orderId;
+        if (top == null){
+            return null;
+        }
+        if (top.record.orderId == id) {
+            return top ;
+        }
+
+        while (temp.next != null){
+            if (temp.next.record.orderId == id){
+                return temp.next;
             }
-            count++;
             temp = temp.next;
         }
-        return -1;
+        return null;
     }
 
-    public CompletedOrderNode onPositionObject(int position){
-        CompletedOrderNode temp = top;
-        int count = 0;
-        while (temp != null){
-            if (count == position){
-                return temp;
-            }
-            count++;
-            temp = temp.next;
-        }
-        return temp;
-    }
 
+    /* method to delete object from stack except rule of stack "last  in first out"*/
     public void removeObject(int id){
         CompletedOrderNode temp = top;
         if (top == null){
@@ -112,23 +111,36 @@ public class CompletedOrderStack {
         }
     }
 
-    public CompletedOrderNode findObject(int id){
-        CompletedOrderNode temp = top;
-        if (top == null){
-            return null;
-        }
-        if (top.record.orderId == id) {
-            return top ;
-        }
+    /* these are for the adapters */
 
-        while (temp.next != null){
-            if (temp.next.record.orderId == id){
+    // method to return node at selected position in stack
+    public CompletedOrderNode onPositionObject(int position){
+        CompletedOrderNode temp = top;
+        int count = 0;
+        while (temp != null){
+            if (count == position){
                 return temp;
             }
+            count++;
             temp = temp.next;
         }
-        return null;
+        return temp;
     }
+
+    // method to find order id at given position for adapter
+    public int findPosition(int position){
+        CompletedOrderNode temp = top;
+        int count = 0;
+        while (temp != null){
+            if (count == position){
+                return temp.record.orderId;
+            }
+            count++;
+            temp = temp.next;
+        }
+        return -1;
+    }
+
 }
 
 

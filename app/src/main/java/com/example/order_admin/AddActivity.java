@@ -19,11 +19,13 @@ public class AddActivity extends AppCompatActivity {
     private ActivityAddBinding binding;
     OrderList list;
 
+    // when activity open program create method
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 
+        // activity access its own xml
         binding = ActivityAddBinding.inflate(getLayoutInflater());
         View view = binding.getRoot();
         setContentView(view);
@@ -39,10 +41,12 @@ public class AddActivity extends AppCompatActivity {
         list = singleton.getSelectedList();
     }
 
+    // destroy the activity and come back the previous activity
     public void backToHome(View view){
         finish();
     }
 
+    // if every input is valid and enter correctly . Add new order to the linked list
     public void addOrder(View view){
         try{
             String orderId = binding.orderIdInput.getText().toString().trim();
@@ -58,13 +62,19 @@ public class AddActivity extends AppCompatActivity {
 
             Order tempOrder = new Order(Integer.valueOf(orderId),customerName,Integer.valueOf(tableNumber),Integer.valueOf(itemCount),now);
 
-            list.addOrder(tempOrder);
+            if (list.findOrder(tempOrder.orderId) == null){
+
+                list.addOrder(tempOrder);
+                finish();
+                return;
+            }
+            else {
+                Toast.makeText(this, "Please enter different id ", Toast.LENGTH_SHORT).show();
+            }
         }
         catch (Exception e) {
             Toast.makeText(this, "please fill correctly", Toast.LENGTH_SHORT).show();
         }
-
-        finish();
 
     }
 

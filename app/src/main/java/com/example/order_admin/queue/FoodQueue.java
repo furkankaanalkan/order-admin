@@ -14,6 +14,7 @@ public class FoodQueue {
         tail = null;
     }
 
+    // method to add new item to queue
     public void enqueue(FoodRequest request) {
         FoodRequestNode newNode = new FoodRequestNode(request);
 
@@ -26,6 +27,7 @@ public class FoodQueue {
         }
     }
 
+    // method to delete item from the queue
     public FoodRequest dequeue() {
         FoodRequestNode temp = head;
         if (head == null) {
@@ -40,6 +42,7 @@ public class FoodQueue {
         }
     }
 
+    // method to find size of queue
     public int size() {
         FoodRequestNode temp = head;
         int count = 0;
@@ -52,6 +55,7 @@ public class FoodQueue {
         return count;
     }
 
+    // method to print all queue
     public void printQueue() {
         FoodRequestNode temp = head;
 
@@ -62,6 +66,24 @@ public class FoodQueue {
         }
     }
 
+    // method to the queue have object that given id
+    public boolean findFootRequest(int id) {
+        FoodRequestNode temp = head;
+        if (temp == null) {
+            return false;
+        }
+        while (temp != null) {
+            if (temp.request.orderId == id) {
+                return true;
+            }
+            temp = temp.next;
+        }
+        return false;
+    }
+
+    /* these are for the adapters */
+
+    // method to find order id at given position for adapter
     public int findPosition(int position) {
         FoodRequestNode temp = head;
         int count = 0;
@@ -75,6 +97,7 @@ public class FoodQueue {
         return -1;
     }
 
+    // method to given object to selected position
     public FoodRequestNode onPositionObject(int position) {
         FoodRequestNode temp = head;
         int count = 0;
@@ -88,6 +111,7 @@ public class FoodQueue {
         return temp;
     }
 
+    /* method to  delete object from queue except rule of queue "first in first out"*/
     public void removeObject(int id) {
         FoodRequestNode temp = head;
 
@@ -99,34 +123,20 @@ public class FoodQueue {
             if (head == null){
                 tail = null;
             }
+            return;
         }
 
         while (temp.next != null) {
-            if (temp.next == tail) {
-                temp.next = null;
-                tail = temp;
-                return;
-            }
             if (id == temp.next.request.orderId) {
+
+                if (temp.next == tail) {
+                    tail = temp;
+                }
                 temp.next = temp.next.next;
                 return;
             }
             temp = temp.next;
         }
-    }
-
-    public boolean findFootRequest(int id) {
-        FoodRequestNode temp = head;
-        if (temp == null) {
-            return false;
-        }
-        while (temp != null) {
-            if (temp.request.orderId == id) {
-                return true;
-            }
-            temp = temp.next;
-        }
-        return false;
     }
 
 }

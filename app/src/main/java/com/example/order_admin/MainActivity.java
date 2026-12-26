@@ -31,6 +31,8 @@ public class MainActivity extends AppCompatActivity {
     MainQueueAdapter mainQueueAdapter;
     MainStackAdapter mainStackAdapter;
     RestaurantSystem system;
+
+    // when activity open program create method
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,7 +42,7 @@ public class MainActivity extends AppCompatActivity {
         View view = binding.getRoot();
         setContentView(view);
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.recyclerViewMain, (v, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
@@ -108,6 +110,7 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    // When a new activity opens, the previous one waits in the background. When you return to it with finish(), onResume() runs and gives ui
     @Override
     protected void onResume() {
         super.onResume();
@@ -129,10 +132,12 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    // button to use sorting method on ui
     public void sort(View view){
         system.sortOrdersByWaitingTime();
         mainLinkedAdapter.notifyDataSetChanged();
     }
+    // button to find an order or stack element by entered id
     public void search(View view){
         OrderList tempList = new OrderList();
         CompletedOrderStack tempStack = new CompletedOrderStack();
@@ -184,6 +189,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
+    // when click active tab , it runs open active tab . Chance active tab color to the blue and chance other to gray
     public void tornOnActive(View view){
         Singleton singleton = Singleton.getInstance();
         OrderList list = singleton.getSelectedList();
@@ -206,6 +212,7 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    // when click queue tab , it runs open queue tab . Chance queue tab color to the orange and chance other to gray
     public void turnOnQueue(View view){
         Singleton singleton = Singleton.getInstance();
         FoodQueue queue = singleton.getSelectedQueue();
@@ -226,6 +233,7 @@ public class MainActivity extends AppCompatActivity {
         mainQueueAdapter.notifyDataSetChanged();
     }
 
+    // when click stack tab , it runs open stack tab . Chance stack tab color to the green and chance other to gray
     public void turnOnStack(View view){
         Singleton singleton = Singleton.getInstance();
         CompletedOrderStack stack = singleton.getSelectedCompletedOrderStack();
@@ -247,17 +255,23 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    // button to create addActivity and runs it
     public void addButon(View view){
         Intent intent = new Intent(this,AddActivity.class);
         startActivity(intent);
     }
 
+    // button to take first request from FoodQueue, add it to CompletedOrderStack and delete it from OrderList
     public void queueFinishButton(View view){
         Singleton singleton = Singleton.getInstance();
         FoodQueue queue = singleton.getSelectedQueue();
         OrderList orderList = singleton.getSelectedList();
         FoodRequest temp = queue.dequeue();
         long now = System.currentTimeMillis();
+
+        if (temp == null){
+            return;
+        }
 
         system.addCompletedOrder(new CompletedOrderRecord(temp.orderId,orderList.findOrder(temp.orderId).customerName,now));
         orderList.removeOrder(temp.orderId);

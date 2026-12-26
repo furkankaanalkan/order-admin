@@ -10,15 +10,17 @@ public class OrderList {
         tail = null;
     }
 
+    // method to get head in linked List
     public OrderNode getHead() {
         return head;
     }
 
+    // method to get tail in Linked List
     public OrderNode getTail() {
         return tail;
     }
 
-    // adding item to linked list
+    // method to add new item to linked List
     public void addOrder(Order o){
         OrderNode newNode = new OrderNode(o);
         if (head == null){
@@ -32,7 +34,7 @@ public class OrderList {
         }
     }
 
-    // removing item in linked list
+    // method to delete item in linked list
     public void removeOrder(int id){
         OrderNode temp  = head;
 
@@ -58,6 +60,7 @@ public class OrderList {
         }
     }
 
+    // method to find object in Linked List with given id
     public Order findOrder(int id){
         OrderNode temp  = head;
         if (temp == null){
@@ -80,6 +83,7 @@ public class OrderList {
         return null;
     }
 
+    // method to print all object in linked list
     public void printList (){
         OrderNode temp  = head;
 
@@ -98,6 +102,20 @@ public class OrderList {
         }
     }
 
+    // method to find size of linked list
+    public int findSize(){
+        OrderNode temp = head;
+        int count = 0;
+        while (temp != null){
+            count++;
+            temp = temp.next;
+        }
+        return count;
+    }
+
+    /* these are for the adapters */
+
+    // method to find order id at given position for adapter
     public int findPosition(int position){
         OrderNode temp = head;
         int count = 0;
@@ -111,16 +129,7 @@ public class OrderList {
         return -1;
     }
 
-    public int findSize(){
-        OrderNode temp = head;
-        int count = 0;
-        while (temp != null){
-            count++;
-            temp = temp.next;
-        }
-        return count;
-    }
-
+    // method to given object to selected position
     public OrderNode onPositionObject(int position){
         OrderNode temp = head;
         int count = 0;

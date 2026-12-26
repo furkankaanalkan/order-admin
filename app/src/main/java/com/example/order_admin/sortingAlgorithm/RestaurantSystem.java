@@ -22,21 +22,26 @@ public class RestaurantSystem {
         this.completedStack = completedStack;
     }
 
+    // method to add new order to order list
     public void addOrder(Order order){
         orderList.addOrder(order);
         return;
     }
 
+    // method to add new food request to queue
     public void addFoodRequest(FoodRequest request){
         foodQueue.enqueue(request);
         return;
     }
 
+    // method to add completed order to stack
     public void addCompletedOrder(CompletedOrderRecord record){
         completedStack.push(record);
         return;
     }
 
+
+    // method to take first request from queue, add it to stack and delete from order list
     public void processFoodRequest(){
         FoodRequest request = foodQueue.dequeue();
         if (request == null){
@@ -56,6 +61,8 @@ public class RestaurantSystem {
         }
     }
 
+    /*   <-- Exchange Sort --> */
+    // method to sort orders by waiting time (oldest order first)
     public void sortOrdersByWaitingTime(){
 
         for(OrderNode i = orderList.getHead(); i != null ;i = i.next){
@@ -69,6 +76,7 @@ public class RestaurantSystem {
         }
     }
 
+    // method to print order list, food queue and completed stack
     public void printSystemState() {
         System.out.println("<-- Active Orders -->");
         orderList.printList();

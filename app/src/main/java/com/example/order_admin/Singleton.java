@@ -8,6 +8,8 @@ import com.example.order_admin.sortingAlgorithm.RestaurantSystem;
 import com.example.order_admin.stack.CompletedOrderNode;
 import com.example.order_admin.stack.CompletedOrderStack;
 
+/* The Class to store selected object  */
+
 public class Singleton {
 
     private OrderNode selectedOrderNode;

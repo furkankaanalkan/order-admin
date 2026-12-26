@@ -33,7 +33,7 @@ public class OrderDetailsActivity extends AppCompatActivity {
     String source;
 
 
-
+    // when activity open program create method
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -88,7 +88,7 @@ public class OrderDetailsActivity extends AppCompatActivity {
             binding.btnCompleteOrder.setText("hızlı Bitir");
             binding.orderStatus.setText("Mutfak Kuyruğunda");
             binding.secondHintBox.setText("ürün İstek Sayısı");
-            binding.infoText.setText("Bu sipariş FIFO yemek kuyruğunda hazırlanmayı bekliyor. Siparişlere geri alabilir veya bitirip tamamlananlar yığınına (LIFO) ekleyebilirsiniz.");
+            binding.infoText.setText("Bu sipariş FIFO yemek kuyruğunda hazırlanmayı bekliyor. Siparişler bitirip tamamlananlar yığınına (LIFO) ekleyebilirsiniz.");
             binding.thirdHintBox.setText("İstek Saati");
 
             binding.orderId.setText(String.valueOf(foodRequestNode.request.orderId));
@@ -119,11 +119,13 @@ public class OrderDetailsActivity extends AppCompatActivity {
 
     };
 
+    // destroy the activity and come back the previous activity
     public void backToHome(View view){
         finish();
     }
 
 
+    // button to add object to the foodQueue
     public void sendToKitchen(View view){
         Singleton singleton = Singleton.getInstance();
         RestaurantSystem system = singleton.getSelectedSystem();
@@ -147,6 +149,7 @@ public class OrderDetailsActivity extends AppCompatActivity {
         finish();
     }
 
+    // button to add object to CompletedOrderStack and delete it from FoodQueue and OrderList without "first in first out" rule
     public void quickFinishOrder(View view){
 
         Singleton singleton = Singleton.getInstance();
@@ -164,6 +167,7 @@ public class OrderDetailsActivity extends AppCompatActivity {
         }
     }
 
+    // button to delete order directly all lists
     public void deleteOrder(View view){
         Singleton singleton = Singleton.getInstance();
 
@@ -186,11 +190,13 @@ public class OrderDetailsActivity extends AppCompatActivity {
 
             finish();
         }
-        if (source.equals("order")){
+        if (source.equals("active")){
 
             OrderList list = singleton.getSelectedList();
             OrderNode order = singleton.getSelectedOrderNode();
+            FoodQueue queue = singleton.getSelectedQueue();
 
+            queue.removeObject(order.order.orderId);
             list.removeOrder(order.order.orderId);
 
             finish();

@@ -9,7 +9,7 @@
     android:background="#F5F6FA"
     tools:context=".OrderDetailsActivity">
 
-    <!-- Üst Başlık ve Geri Butonu -->
+    <!-- Top Header and Back Button -->
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="0dp"
@@ -32,6 +32,7 @@
             android:contentDescription="Geri dön"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
+            android:onClick="backToHome"
             app:cardBackgroundColor="#FFFFFF"
             app:cardCornerRadius="12dp"
             app:cardElevation="0dp"
@@ -42,7 +43,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:onClick="backToHome"
                 android:text="‹"
                 android:textColor="#111827"
                 android:textSize="26sp" />
@@ -59,7 +59,7 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Kaydırılabilir Detay Alanı -->
+    <!-- Scrollable Details Area -->
     <ScrollView
         android:id="@+id/scrollContent"
         android:layout_width="0dp"
@@ -79,7 +79,7 @@
             android:paddingEnd="16dp"
             android:paddingBottom="16dp">
 
-            <!-- Özet Kartı (ID + Müşteri Adı) -->
+            <!-- Summary Card (ID + Customer Name) -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/summaryCard"
                 android:layout_width="match_parent"
@@ -93,7 +93,6 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:onClick="quickFinishOrder"
                     android:orientation="vertical"
                     android:padding="20dp">
 
@@ -127,7 +126,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Detay Bilgileri Başlığı -->
+            <!-- Detail Information Header -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -138,7 +137,7 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <!-- Detay Kartı -->
+            <!-- Details Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -153,7 +152,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Masa Numarası -->
+                    <!-- Table Number -->
                     <LinearLayout
                         android:id="@+id/orderBox1"
                         android:layout_width="match_parent"
@@ -182,13 +181,14 @@
                     </LinearLayout>
 
                     <View
+                        android:id="@+id/divider1"
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="16dp"
                         android:background="#F3F4F6" />
 
-                    <!-- Ürün Sayısı -->
+                    <!-- Item Count -->
                     <LinearLayout
                         android:id="@+id/orderBox2"
                         android:layout_width="match_parent"
@@ -217,13 +217,14 @@
                     </LinearLayout>
 
                     <View
+                        android:id="@+id/divider2"
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="16dp"
                         android:background="#F3F4F6" />
 
-                    <!-- Sipariş Saati -->
+                    <!-- Order Time -->
                     <LinearLayout
                         android:id="@+id/orderBox3"
                         android:layout_width="match_parent"
@@ -253,7 +254,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Bilgilendirme Notu -->
+            <!-- Info Note -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/infoCard"
                 android:layout_width="match_parent"
@@ -278,7 +279,7 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Alt İşlem Butonları -->
+    <!-- Bottom Action Buttons -->
     <LinearLayout
         android:id="@+id/bottomActions"
         android:layout_width="0dp"
@@ -293,19 +294,17 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <!-- Üst Aksiyon Satırı (Tekli veya İkili) -->
-        <LinearLayout
+        <!-- Top Action Row (Single or Dual Button) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/topActionRow"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:baselineAligned="false"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSendToKitchen"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
-                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:onClick="sendToKitchen"
@@ -317,14 +316,18 @@
                 android:textSize="14sp"
                 android:textStyle="bold"
                 app:backgroundTint="#D97706"
-                app:cornerRadius="12dp" />
+                app:cornerRadius="12dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btnCompleteOrder"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_goneMarginEnd="0dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCompleteOrder"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
+                android:layout_marginStart="4dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:onClick="quickFinishOrder"
@@ -336,8 +339,13 @@
                 android:textSize="14sp"
                 android:textStyle="bold"
                 app:backgroundTint="#059669"
-                app:cornerRadius="12dp" />
-        </LinearLayout>
+                app:cornerRadius="12dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/btnSendToKitchen"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_goneMarginStart="0dp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDeleteOrder"
