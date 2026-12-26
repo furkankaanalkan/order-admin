@@ -92,6 +92,25 @@ public class CompletedOrderStack {
         }
         return temp;
     }
+
+    public void removeObject(int id){
+        CompletedOrderNode temp = top;
+        if (top == null){
+            return;
+        }
+        if (top.record.orderId == id) {
+            top = top.next;
+            return;
+        }
+
+        while (temp.next != null){
+            if (temp.next.record.orderId == id){
+                temp.next = temp.next.next;
+                return;
+            }
+            temp = temp.next;
+        }
+    }
 }
 
 

@@ -99,11 +99,9 @@ public class MainActivity extends AppCompatActivity {
         binding.recyclerViewMain.setLayoutManager(new LinearLayoutManager(this));
 
         mainLinkedAdapter = new MainLinkedAdapter(list);
-
-
         mainQueueAdapter = new MainQueueAdapter(queue);
-
         mainStackAdapter = new MainStackAdapter(stack);
+
         binding.recyclerViewMain.setAdapter(mainLinkedAdapter);
 
 
@@ -113,6 +111,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         Singleton singleton = Singleton.getInstance();
+
         binding.activeCount.setText(String.valueOf(singleton.getSelectedList().findSize()));
         binding.queueCount.setText(String.valueOf(singleton.getSelectedQueue().size()));
         binding.completedCount.setText(String.valueOf(singleton.getSelectedCompletedOrderStack().findsize()));

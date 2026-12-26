@@ -20,6 +20,7 @@ import com.example.order_admin.queue.FoodRequestNode;
 import com.example.order_admin.sortingAlgorithm.RestaurantSystem;
 import com.example.order_admin.stack.CompletedOrderNode;
 import com.example.order_admin.stack.CompletedOrderRecord;
+import com.example.order_admin.stack.CompletedOrderStack;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -164,23 +165,37 @@ public class OrderDetailsActivity extends AppCompatActivity {
     }
 
     public void deleteOrder(View view){
+        Singleton singleton = Singleton.getInstance();
 
         if (source.equals("queue")){
+            OrderList orderList = singleton.getSelectedList();
+            FoodQueue foodQueue = singleton.getSelectedQueue();
+            FoodRequestNode foodRequestNode = singleton.getSelectedFootRequestNode();
 
+            foodQueue.removeObject(foodRequestNode.request.orderId);
+            orderList.removeOrder(foodRequestNode.request.orderId);
+
+            finish();
         }
-        if (source.equals("stack")){
 
+        if (source.equals("stack")){
+            CompletedOrderNode completedOrderNode = singleton.getSelectedCompletedOrderNode();
+            CompletedOrderStack completedOrderStack = singleton.getSelectedCompletedOrderStack();
+
+            completedOrderStack.removeObject(completedOrderNode.record.orderId);
+
+            finish();
         }
         if (source.equals("order")){
 
+            OrderList list = singleton.getSelectedList();
+            OrderNode order = singleton.getSelectedOrderNode();
+
+            list.removeOrder(order.order.orderId);
+
+            finish();
+
         }
-
-        Singleton singleton = Singleton.getInstance();
-        OrderList list = singleton.getSelectedList();
-        OrderNode order = singleton.getSelectedOrderNode();
-
-        list.removeOrder(order.order.orderId);
-        finish();
 
     }
 
