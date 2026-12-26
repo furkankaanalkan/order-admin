@@ -1,6 +1,7 @@
 package com.example.order_admin;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,6 +15,7 @@ import com.example.order_admin.queue.FoodRequestNode;
 public class MainQueueAdapter extends RecyclerView.Adapter<MainQueueAdapter.MainQueueHolder> {
 
     FoodQueue queue;
+
 
     public MainQueueAdapter (FoodQueue queue){
         this.queue = queue;
@@ -59,6 +61,9 @@ public class MainQueueAdapter extends RecyclerView.Adapter<MainQueueAdapter.Main
         public MainQueueHolder(RecyclerRowBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
+
+            this.binding.statusText.setText("mutfakta");
+            this.binding.statusText.setTextColor(Color.parseColor("#B45309"));
 
         }
     }

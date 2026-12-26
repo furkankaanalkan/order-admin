@@ -111,6 +111,24 @@ public class CompletedOrderStack {
             temp = temp.next;
         }
     }
+
+    public CompletedOrderNode findObject(int id){
+        CompletedOrderNode temp = top;
+        if (top == null){
+            return null;
+        }
+        if (top.record.orderId == id) {
+            return top ;
+        }
+
+        while (temp.next != null){
+            if (temp.next.record.orderId == id){
+                return temp;
+            }
+            temp = temp.next;
+        }
+        return null;
+    }
 }
 
 

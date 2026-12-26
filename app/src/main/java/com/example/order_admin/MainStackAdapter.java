@@ -1,6 +1,7 @@
 package com.example.order_admin;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -57,6 +58,10 @@ public class MainStackAdapter extends RecyclerView.Adapter<MainStackAdapter.Main
         public MainStackHolder(RecyclerRowBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
+
+            this.binding.statusText.setText("Bitti");
+            this.binding.statusBadge.setCardBackgroundColor(Color.parseColor("#D1FAE5"));
+            this.binding.statusText.setTextColor(Color.parseColor("#047857"));
 
         }
     }

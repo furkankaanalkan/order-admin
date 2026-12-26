@@ -21,6 +21,7 @@ import com.example.order_admin.queue.FoodQueue;
 import com.example.order_admin.queue.FoodRequest;
 import com.example.order_admin.queue.FoodRequestNode;
 import com.example.order_admin.sortingAlgorithm.RestaurantSystem;
+import com.example.order_admin.stack.CompletedOrderNode;
 import com.example.order_admin.stack.CompletedOrderRecord;
 import com.example.order_admin.stack.CompletedOrderStack;
 
@@ -134,20 +135,21 @@ public class MainActivity extends AppCompatActivity {
     }
     public void search(View view){
         OrderList tempList = new OrderList();
+        CompletedOrderStack tempStack = new CompletedOrderStack();
         Singleton singleton = Singleton.getInstance();
         OrderList list = singleton.getSelectedList();
+        CompletedOrderStack completedOrderStack = singleton.getSelectedCompletedOrderStack();
 
         String editText = binding.searchOrderId.getText().toString().trim();
 
         try {
             if (editText.isEmpty()){
-                Toast.makeText(this, "Please enter a number", Toast.LENGTH_SHORT).show();
                 mainLinkedAdapter = new MainLinkedAdapter(list);
                 binding.recyclerViewMain.setAdapter(mainLinkedAdapter);
                 return;
             }
 
-            if (list.findOrder(Integer.valueOf(editText)) == null){
+            if (list.findOrder(Integer.valueOf(editText)) == null && completedOrderStack.findObject(Integer.valueOf(editText)) == null){
                 Toast.makeText(this, "Order Not Found", Toast.LENGTH_SHORT).show();
                 mainLinkedAdapter = new MainLinkedAdapter(list);
                 binding.recyclerViewMain.setAdapter(mainLinkedAdapter);
@@ -159,13 +161,25 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        Order order =  list.findOrder(Integer.valueOf(editText));
+        if (list.findOrder(Integer.valueOf(editText)) != null){
+            Order order =  list.findOrder(Integer.valueOf(editText));
 
-        tempList.addOrder(order);
+            tempList.addOrder(order);
 
-        mainLinkedAdapter = new MainLinkedAdapter(tempList);
-        binding.recyclerViewMain.setAdapter(mainLinkedAdapter);
-        mainLinkedAdapter.notifyDataSetChanged();
+            mainLinkedAdapter = new MainLinkedAdapter(tempList);
+            binding.recyclerViewMain.setAdapter(mainLinkedAdapter);
+            mainLinkedAdapter.notifyDataSetChanged();
+
+        }
+        else{
+            CompletedOrderNode stack = completedOrderStack.findObject(Integer.valueOf(editText));
+            tempStack.push(stack.record);
+
+            mainStackAdapter = new MainStackAdapter(tempStack);
+            binding.recyclerViewMain.setAdapter(mainStackAdapter);
+            mainStackAdapter.notifyDataSetChanged();
+        }
+
 
     }
 

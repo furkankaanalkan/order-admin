@@ -2,6 +2,7 @@ package com.example.order_admin;
 
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.order_admin.databinding.RecyclerRowBinding;
 import com.example.order_admin.linkedList.OrderList;
 import com.example.order_admin.linkedList.OrderNode;
+import com.example.order_admin.queue.FoodQueue;
 
 public class MainLinkedAdapter extends RecyclerView.Adapter<MainLinkedAdapter.MainRecyclerHolder> {
 
@@ -33,6 +35,20 @@ public class MainLinkedAdapter extends RecyclerView.Adapter<MainLinkedAdapter.Ma
 
         int name = orderList.findPosition(position);
         holder.binding.layoutRow.setText(String.valueOf(name));
+
+        FoodQueue foodQueue = Singleton.getInstance().getSelectedQueue();
+
+        if (foodQueue.findFootRequest(name)){
+
+            holder.binding.statusText.setText("mutfakta");
+            holder.binding.statusBadge.setCardBackgroundColor(Color.parseColor("#FEF3C7"));
+            holder.binding.statusText.setTextColor(Color.parseColor("#B45309"));
+        }
+        else {
+            holder.binding.statusText.setText("aktif");
+            holder.binding.statusBadge.setCardBackgroundColor(Color.parseColor("#DBEAFE"));
+            holder.binding.statusText.setTextColor(Color.parseColor("#1D4ED8"));
+        }
 
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -63,7 +79,6 @@ public class MainLinkedAdapter extends RecyclerView.Adapter<MainLinkedAdapter.Ma
         public MainRecyclerHolder(RecyclerRowBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-
         }
     }
 
