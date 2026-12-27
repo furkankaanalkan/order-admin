@@ -30,6 +30,19 @@ public class MainStackAdapter extends RecyclerView.Adapter<MainStackAdapter.Main
         int name = stack.findPosition(position);
         holder.binding.layoutRow.setText(String.valueOf(name));
 
+        Singleton singleton = Singleton.getInstance();
+        CompletedOrderStack deletedStack = singleton.getDeletedList();
+
+        if (stack.findObject(name) != null && deletedStack.findObject(name) != null) {
+            holder.binding.statusText.setText("Silindi");
+            holder.binding.statusBadge.setCardBackgroundColor(Color.parseColor("#FEE2E2"));
+            holder.binding.statusText.setTextColor(Color.parseColor("#DC2626"));
+        } else {
+            holder.binding.statusText.setText("Bitti");
+            holder.binding.statusBadge.setCardBackgroundColor(Color.parseColor("#D1FAE5"));
+            holder.binding.statusText.setTextColor(Color.parseColor("#047857"));
+        }
+
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -58,10 +71,6 @@ public class MainStackAdapter extends RecyclerView.Adapter<MainStackAdapter.Main
         public MainStackHolder(RecyclerRowBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-
-            this.binding.statusText.setText("Bitti");
-            this.binding.statusBadge.setCardBackgroundColor(Color.parseColor("#D1FAE5"));
-            this.binding.statusText.setTextColor(Color.parseColor("#047857"));
 
         }
     }

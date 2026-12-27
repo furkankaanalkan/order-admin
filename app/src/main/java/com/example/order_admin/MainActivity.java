@@ -63,6 +63,9 @@ public class MainActivity extends AppCompatActivity {
         FoodQueue queue = new FoodQueue();
         CompletedOrderStack stack = new CompletedOrderStack();
 
+        CompletedOrderStack deletedStack = new CompletedOrderStack();
+        Singleton.getInstance().setDeletedList(deletedStack);
+
         long now = System.currentTimeMillis();
 
         system = new RestaurantSystem(list, queue, stack);

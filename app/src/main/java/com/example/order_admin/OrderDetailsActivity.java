@@ -96,24 +96,36 @@ public class OrderDetailsActivity extends AppCompatActivity {
             binding.orderTime.setText(sdf.format(new Date(foodRequestNode.request.requestTime)));
         }
         if (source.equals("stack")){
+            CompletedOrderStack deletedStack = Singleton.getInstance().getDeletedList();
+
             SimpleDateFormat sdf = new SimpleDateFormat("HH:mm:ss", Locale.getDefault());
 
             binding.btnSendToKitchen.setVisibility(View.VISIBLE);
             binding.btnCompleteOrder.setVisibility(View.GONE);
             binding.btnSendToKitchen.setVisibility(View.GONE);
+            binding.btnSendToKitchen.setText("Mutfağa geri gönder");
             binding.orderBox1.setVisibility(View.GONE);
             binding.orderBox2.setVisibility(View.GONE);
 
-
-            binding.btnSendToKitchen.setText("Mutfağa Geri Döndür");
 
             binding.orderStatus.setText("Tamamlanan Sipariş");
             binding.infoText.setText("Bu sipariş tamamlandı ve LIFO geçmiş yığınına (Stack) kaydedildi. Sadece görüntülenebilir veya kayıttan silinebilir.");
             binding.thirdHintBox.setText("Tamamlanma Saati");
 
-            binding.orderId.setText(String.valueOf(completedOrderNode.record.orderId));
-            binding.customerName.setText(completedOrderNode.record.customerName);
-            binding.orderTime.setText(sdf.format(new Date(completedOrderNode.record.completionTime)));
+            if (deletedStack.findObject(completedOrderNode.record.orderId) == null ){
+                binding.orderStatus.setText("Tamamlanan Sipariş");
+                binding.infoText.setText("Bu sipariş tamamlandı ve LIFO geçmiş yığınına (Stack) kaydedildi. Sadece görüntülenebilir veya kayıttan silinebilir.");
+                binding.thirdHintBox.setText("Tamamlanma Saati");
+            }
+            else {
+                binding.orderStatus.setText("Silinen Sipariş");
+                binding.infoText.setText("Bu sipariş silindi ve LIFO geçmiş yığınına (Stack) kaydedildi. Sadece görüntülenebilir veya kayıttan silinebilir.");
+                binding.thirdHintBox.setText("silinme saati Saati");
+            }
+                binding.orderId.setText(String.valueOf(completedOrderNode.record.orderId));
+                binding.customerName.setText(completedOrderNode.record.customerName);
+                binding.orderTime.setText(sdf.format(new Date(completedOrderNode.record.completionTime)));
+
         }
 
 
@@ -171,11 +183,19 @@ public class OrderDetailsActivity extends AppCompatActivity {
     public void deleteOrder(View view){
         Singleton singleton = Singleton.getInstance();
 
+
         if (source.equals("queue")){
             OrderList orderList = singleton.getSelectedList();
             FoodQueue foodQueue = singleton.getSelectedQueue();
             FoodRequestNode foodRequestNode = singleton.getSelectedFootRequestNode();
+            RestaurantSystem system = singleton.getSelectedSystem();
+            CompletedOrderStack deletedStack = singleton.getDeletedList();
 
+            CompletedOrderRecord temp = new CompletedOrderRecord(foodRequestNode.request.orderId , orderList.findOrder(foodRequestNode.request.orderId).customerName , System.currentTimeMillis());
+
+            deletedStack.push(temp);
+
+            system.addCompletedOrder(temp);
             foodQueue.removeObject(foodRequestNode.request.orderId);
             orderList.removeOrder(foodRequestNode.request.orderId);
 
@@ -185,19 +205,33 @@ public class OrderDetailsActivity extends AppCompatActivity {
         if (source.equals("stack")){
             CompletedOrderNode completedOrderNode = singleton.getSelectedCompletedOrderNode();
             CompletedOrderStack completedOrderStack = singleton.getSelectedCompletedOrderStack();
+            CompletedOrderStack deletedStack = singleton.getDeletedList();
+
 
             completedOrderStack.removeObject(completedOrderNode.record.orderId);
+            deletedStack.removeObject(completedOrderNode.record.orderId);
+
+
 
             finish();
         }
         if (source.equals("active")){
 
+            RestaurantSystem system = singleton.getSelectedSystem();
             OrderList list = singleton.getSelectedList();
             OrderNode order = singleton.getSelectedOrderNode();
             FoodQueue queue = singleton.getSelectedQueue();
+            CompletedOrderStack deletedStack = singleton.getDeletedList();
 
+            CompletedOrderRecord temp = new CompletedOrderRecord(order.order.orderId , order.order.customerName , System.currentTimeMillis());
+
+            deletedStack.push(temp);
+
+            system.addCompletedOrder(temp);
             queue.removeObject(order.order.orderId);
             list.removeOrder(order.order.orderId);
+
+            finish();
 
             finish();
 

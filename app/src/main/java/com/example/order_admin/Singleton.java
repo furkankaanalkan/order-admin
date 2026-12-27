@@ -21,6 +21,8 @@ public class Singleton {
     private CompletedOrderStack selectedCompletedOrderStack;
     private static Singleton singleton;
 
+    private CompletedOrderStack deletedList;
+
     private Singleton() {
 
     }
@@ -76,6 +78,14 @@ public class Singleton {
 
     public CompletedOrderStack getSelectedCompletedOrderStack() {
         return selectedCompletedOrderStack;
+    }
+
+    public CompletedOrderStack getDeletedList(){
+        return deletedList;
+    }
+
+    public void setDeletedList(CompletedOrderStack deletedList) {
+        this.deletedList = deletedList;
     }
 
     public static Singleton getInstance() {
