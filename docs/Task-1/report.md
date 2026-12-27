@@ -1,13 +1,9 @@
-# Task 1 – Analysis Questions
+## Task -1-
 
-## 1. Time complexity of addOrder, removeOrder and findOrder
+# -1- Explain the Big O complexity of addOrder, removeOrder, and findOrder.
 
-addOrder is O(1). The list keeps both a head and a tail reference. When a new order arrives, I create a node and connect it after the tail. I do not need to walk through the list, so the time does not depend on the number of orders.
+In my Linked List, the time complexity of addOrder is O(1) because it does not have any while or for loop in it. If the list is empty, it makes the new node the head. Otherwise, it adds the new node to the end of the list. It has a tail, and the tail stores the last element in the list, so it does not search the whole list. It goes to the tail, adds the new element to the end and makes it the new tail, so its Big O is O(1). On the other hand, findOrder and removeOrder have one loop in them, so their Big O is O(n). However, if the order to be removed is at the head of the list, removeOrder is O(1), so O(n) is its worst case.
 
-removeOrder is O(n). First, the method has to find the order with the given ID. If it is the first node, I only move the head, which is O(1). Otherwise, I walk through the list and check the next node each time. When I find it, I connect the previous node to the node after it. If the removed node is the tail, I also update the tail. In the worst case, the order is at the end or does not exist, so the whole list is visited.
+# -2- Explain why a Linked List can be useful for frequently changing active orders.
 
-findOrder is O(n). The search starts from the head and compares the IDs one by one. The best case is O(1) if the order is first, but the worst case is O(n).
-
-## 2. Why is a Linked List useful for frequently changing active orders?
-
-In a restaurant, active orders change all the time. New orders are added and others are completed or cancelled. A linked list can grow and shrink easily, so there is no fixed size. When an order is removed, only a reference changes and the other elements are not shifted, unlike in an array. The orders also stay in the order they arrived. The disadvantage is that searching is slow for very large lists, but the number of active orders in a restaurant is usually small.
+Linked Lists are useful because, firstly, you can delete an order from the list wherever you want. If you delete an element in the list, the previous node's pointer points to the next node, so your selected data is removed from the order list and the Java garbage collector deletes it. Secondly, its size can grow. It can add elements to the list without any fixed size limit, but it has a disadvantage: you can't access elements by index like in an array. You have to add functions if you want index logic in the linked list.
